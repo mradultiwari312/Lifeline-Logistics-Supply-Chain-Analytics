@@ -19,20 +19,27 @@
 
 ## 📋 Project at a glance
 
-| | |
-|---|---|
-| **❓ Business question** | Which transport modes, delivery channels and suppliers drive up freight cost and cause late deliveries, and what should procurement change? |
-| **📦 Data** | USAID's public shipment history: every order of HIV/AIDS and malaria medicines and test kits, 2006–2015 (10,324 order lines, 33 columns) |
-| **🛠️ What I did** | Cleaned a messy CSV into a SQL database, answered 17 business questions with SQL, and built a one-page consulting-style dashboard in Tableau |
-| **💡 Headline result** | Moving 25 % of air freight to ocean on 9 routes would have saved **≈ $3.2 M**; small shipments cost **36× more per kg** than large ones |
+- **❓ Business question:** Which transport modes, delivery channels and suppliers drive up freight cost and cause late deliveries, and what should procurement change?
+- **📦 Data:** USAID's public shipment history: every order of HIV/AIDS and malaria medicines and test kits, 2006–2015 (10,324 order lines, 33 columns).
+- **🛠️ What I did:** Cleaned a messy CSV into a SQL database, answered 17 business questions with SQL, and built a one-page consulting-style dashboard in Tableau.
+- **💡 Headline result:** Moving 25 % of air freight to ocean on 9 routes would have saved **≈ $3.2 M**, and small shipments cost **36× more per kg** than large ones.
 
 ---
 
 ## 📊 Key numbers
 
-| 💰 Value shipped | 📦 Shipments | 🌍 Countries | ⏱️ On time | 🚛 Freight cost | 📈 Freight share of value |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| **$1.63 B** | **7,030** | **43** | **88.6 %** | **$3.24 / kg** | **4.5 %** |
+<table align="center">
+  <tr>
+    <td align="center" width="200"><h3>$1.63 B</h3>💰 Value shipped</td>
+    <td align="center" width="200"><h3>7,030</h3>📦 Shipments</td>
+    <td align="center" width="200"><h3>43</h3>🌍 Countries</td>
+  </tr>
+  <tr>
+    <td align="center"><h3>88.6 %</h3>⏱️ Delivered on time</td>
+    <td align="center"><h3>$3.24 / kg</h3>🚛 Freight cost</td>
+    <td align="center"><h3>4.5 %</h3>📈 Freight share of value</td>
+  </tr>
+</table>
 
 ---
 
@@ -94,8 +101,16 @@ flowchart LR
     C --> D["📊 Visualise<br/>(Tableau dashboard)"]
 ```
 
-| Step | What happens | Files |
-|---|---|---|
+1. **Collect:** download the public USAID shipment dataset.
+   <br>`data/raw/` · `scripts/01_download_data.py`
+2. **Clean & model:** fix dates, freight and weight values, organise the data into fact and dimension tables, and run 7 quality checks.
+   <br>`sql/01_schema.sql` · `sql/02_clean_transform.sql`
+3. **Analyse:** answer 17 business questions and save each result as a CSV.
+   <br>`sql/03_analysis.sql` · `outputs/`
+4. **Visualise:** prepare a clean table for Tableau and build the dashboard.
+   <br>`sql/04_tableau_views.sql` · `tableau/`
+
+---|---|---|
 | **1. Collect** | Download the public USAID shipment dataset | `data/raw/`, `scripts/01_download_data.py` |
 | **2. Clean & model** | Fix dates, freight and weight values; organise the data into fact and dimension tables; run 7 quality checks | `sql/01_schema.sql`, `sql/02_clean_transform.sql` |
 | **3. Analyse** | Answer 17 business questions and save each result as a CSV | `sql/03_analysis.sql`, `outputs/` |
