@@ -110,12 +110,6 @@ flowchart LR
 4. **Visualise:** prepare a clean table for Tableau and build the dashboard.
    <br>`sql/04_tableau_views.sql` · `tableau/`
 
----|---|---|
-| **1. Collect** | Download the public USAID shipment dataset | `data/raw/`, `scripts/01_download_data.py` |
-| **2. Clean & model** | Fix dates, freight and weight values; organise the data into fact and dimension tables; run 7 quality checks | `sql/01_schema.sql`, `sql/02_clean_transform.sql` |
-| **3. Analyse** | Answer 17 business questions and save each result as a CSV | `sql/03_analysis.sql`, `outputs/` |
-| **4. Visualise** | Prepare a clean table for Tableau and build the dashboard | `sql/04_tableau_views.sql`, `tableau/` |
-
 ---
 
 ## 🧠 SQL skills demonstrated
