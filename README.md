@@ -1,173 +1,190 @@
-# 🚚 Lifeline Logistics: Where USAID's $1.6 B HIV Medicine Supply Chain Lost Money and Time
+<div align="center">
 
-**An end-to-end SQL + Tableau supply chain analytics project.** It takes the real delivery history of the USAID Supply Chain Management System (SCMS): 10,324 order lines and 7,030 shipments of HIV/AIDS and malaria medicines and test kits sent to 43 countries between 2006 and 2015. It cleans that messy file into a star schema and answers one question:
+# 🚚 Lifeline Logistics
 
-> *Which transport modes, routes, channels and suppliers drive freight cost and late deliveries, and what should procurement change?*
+### Freight Cost & Delivery Performance of the USAID HIV/AIDS Supply Chain (2006–2015)
 
-![SQL](https://img.shields.io/badge/SQL-SQLite-003B57?logo=sqlite&logoColor=white)
-![Tableau](https://img.shields.io/badge/Tableau-Public-E97627?logo=tableau&logoColor=white)
-![Python](https://img.shields.io/badge/Python-stdlib%20pipeline-3776AB?logo=python&logoColor=white)
-![Rows](https://img.shields.io/badge/records-10%2C324-informational)
+**SQL analysis + Tableau dashboard of 10,324 real medicine shipments sent to 43 countries**
 
-🔗 **Live dashboard:** _[add your Tableau Public link here after publishing]_
+![SQLite](https://img.shields.io/badge/SQL-SQLite-003B57?logo=sqlite&logoColor=white)
+![Tableau](https://img.shields.io/badge/Dashboard-Tableau-E97627?logo=tableau&logoColor=white)
+![Python](https://img.shields.io/badge/Pipeline-Python-3776AB?logo=python&logoColor=white)
+![Domain](https://img.shields.io/badge/Domain-Supply%20Chain-2F5D8A)
 
-![Dashboard preview](images/dashboard_preview.png)
+</div>
+
+![Lifeline Logistics dashboard](images/dashboard_preview.png)
 
 ---
 
-## 📌 Key findings
+## 📋 Project at a glance
 
-| # | Insight | Evidence (query) |
+| | |
+|---|---|
+| **❓ Business question** | Which transport modes, delivery channels and suppliers drive up freight cost and cause late deliveries, and what should procurement change? |
+| **📦 Data** | USAID's public shipment history: every order of HIV/AIDS and malaria medicines and test kits, 2006–2015 (10,324 order lines, 33 columns) |
+| **🛠️ What I did** | Cleaned a messy CSV into a SQL database, answered 17 business questions with SQL, and built a one-page consulting-style dashboard in Tableau |
+| **💡 Headline result** | Moving 25 % of air freight to ocean on 9 routes would have saved **≈ $3.2 M**; small shipments cost **36× more per kg** than large ones |
+
+---
+
+## 📊 Key numbers
+
+| 💰 Value shipped | 📦 Shipments | 🌍 Countries | ⏱️ On time | 🚛 Freight cost | 📈 Freight share of value |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| **$1.63 B** | **7,030** | **43** | **88.6 %** | **$3.24 / kg** | **4.5 %** |
+
+---
+
+## 🔍 What the data shows
+
+**1. Air is fast but expensive.**
+Air freight costs **2.8× more per kg than ocean** ($5.26 vs $1.85) but is the most reliable (91.5 % on time). Truck and ocean are cheaper, but about **1 in 5 of those shipments arrives late**.
+
+**2. Shipment size matters more than transport mode.**
+Shipments under 100 kg cost **$48.34 per kg** to move; loads over 10 tonnes cost **$1.34 per kg**, which is **36× cheaper**.
+
+**3. Regional hubs save money but add delays.**
+Shipping through Regional Distribution Centres cuts freight cost per kg by **44 %**, but on-time delivery drops from **93.2 % to 83.8 %**. Hub shipments cause **70 % of all late deliveries**, mostly on truck routes into Mozambique, Zambia and Zimbabwe.
+
+**4. Reliability fell as the programme grew.**
+On-time delivery dropped from **98 % in 2008 to 78.5 % in 2011**, the same period in which annual spend doubled. It then recovered to 87 %.
+
+**5. A few suppliers dominate, and two of the biggest are often late.**
+Just 7 of 72 suppliers account for 80 % of spend. The two largest, **Orgenics and Aurobindo**, are among the least reliable and caused 180 late shipments between them.
+
+**6. Generic competition cut medicine prices.**
+The price of Efavirenz 600 mg, a common HIV medicine, fell **74 %** between 2008 and 2015.
+
+<details>
+<summary><b>See the evidence behind each finding</b></summary>
+
+| Finding | SQL query | Result file |
 |---|---|---|
-| 1 | USAID's SCMS moved **$1.63 bn** of commodities in **7,030 shipments** to **43 countries**. **88.6 %** arrived on or before the scheduled date. Freight cost an average **$3.24 per kg**, or **4.5 %** of commodity value. | `q01` |
-| 2 | **Air freight costs 2.8× ocean per kg** ($5.26 vs $1.85), yet air carries **65 %** of shipments. The cheap modes have a reliability price: **truck (79 %) and ocean (82 %)** arrive late about 1 time in 5, against 91.5 % on time for air. | `q04` |
-| 3 | **Size matters more than mode.** Shipments under 100 kg cost **$48.34/kg**; loads over 10 t cost **$1.34/kg**, **36× cheaper**. Freight eats **23 %** of the value of the smallest shipments. | `q16` |
-| 4 | Moving just **25 % of air tonnage to ocean** on the 9 country lanes that already use both modes would have saved about **$3.2 M** over the period. The trade-off is lead time: ocean has a median **174 days** from purchase order to delivery, against **95** for air. | `q05`, `q11` |
-| 5 | **Regional Distribution Centres cut freight cost per kg by 44 %** ($2.53 vs $4.55) but deliver on time less often (**83.8 %** vs **93.2 %** direct). Hub shipments cause **70 %** of all late deliveries, mostly on **truck lanes into Mozambique, Zambia and Zimbabwe**. | `q09`, `q15` |
-| 6 | Reliability **fell from 98 % (2008) to 78.5 % (2011) while annual spend doubled** ($114 M → $229 M), then recovered to 87 %. | `q03` |
-| 7 | **Supplier spend is concentrated.** 7 of 72 direct suppliers take 80 % of spend, and the two largest, **Orgenics and Aurobindo (44 % of supplier spend)**, rank in the bottom reliability quartile with **180 late shipments** between them. | `q07`, `q08` |
-| 8 | **Generic competition worked.** The volume-weighted price of Efavirenz 600 mg fell **74 %** between 2008 and 2015, and every top-5 ARV fell by 30–40 % or more. | `q13` |
-| 9 | Incoterms matter: **EXW** (buyer arranges freight) averages **$5.88/kg**, while **DDP** (vendor delivers) averages **$1.45/kg**. Half of DDP freight is bundled into the product price, though, so the true cost is hidden. | `q10` |
+| Air vs ocean vs truck | `q04` | [`q04_shipment_mode_economics.csv`](outputs/q04_shipment_mode_economics.csv) |
+| Cost by shipment size | `q16` | [`q16_economies_of_scale.csv`](outputs/q16_economies_of_scale.csv) |
+| $3.2 M savings scenario | `q05` | [`q05_air_to_ocean_savings_scenario.csv`](outputs/q05_air_to_ocean_savings_scenario.csv) |
+| Regional hubs vs direct | `q09`, `q15` | [`q09_fulfilment_channel.csv`](outputs/q09_fulfilment_channel.csv) |
+| Reliability by year | `q03` | [`q03_year_over_year_trend.csv`](outputs/q03_year_over_year_trend.csv) |
+| Supplier concentration | `q07`, `q08` | [`q08_supplier_spend_pareto.csv`](outputs/q08_supplier_spend_pareto.csv) |
+| Medicine price trend | `q13` | [`q13_generic_price_erosion.csv`](outputs/q13_generic_price_erosion.csv) |
 
-Full result tables: [`outputs/ANALYSIS_RESULTS.md`](outputs/ANALYSIS_RESULTS.md)
+All 17 results in one place: [`outputs/ANALYSIS_RESULTS.md`](outputs/ANALYSIS_RESULTS.md)
 
-### 💡 Recommendations (the "so what")
-1. **Consolidate.** Pool sub-500 kg air orders into regional-hub loads. This is the single biggest cost lever (`q16`).
-2. **Re-mode.** Shift 25 % of air tonnage to ocean on Haiti, Rwanda, Uganda and Tanzania lanes, with purchase orders raised about 80 days earlier (≈ $3.2 M, `q05`, `q11`).
-3. **Fix the hubs' last mile and two suppliers.** Put SLAs on RDC truck lanes into Southern Africa, and put Orgenics and Aurobindo on supplier improvement plans (`q07`, `q15`).
+</details>
 
 ---
 
-## 🗂️ Data source
+## ✅ Recommendations
 
-| Source | What | Rows |
-|---|---|---|
-| [USAID SCMS Delivery History Dataset](https://web.archive.org/web/20250129185137/https://data.usaid.gov/api/views/a3rc-nmf6/rows.csv?accessType=DOWNLOAD) ("Supply Chain Shipment Pricing Data") | Every SCMS order line: country, vendor, product, shipment mode, Incoterm, PO / scheduled / delivered dates, value, weight, freight, insurance | 10,324 lines · 33 columns |
-
-USAID's open-data portal (`data.usaid.gov`) went offline in 2025. `scripts/01_download_data.py` tries the official URL first, then falls back to the Internet Archive's unmodified copy of the same file. Public-domain U.S. government data.
+| # | Action | Expected impact |
+|:---:|---|---|
+| 1 | **Combine small air orders** into larger loads shipped through regional hubs | Biggest single cost saving: small shipments cost up to 36× more per kg |
+| 2 | **Move 25 % of air freight to ocean** on the Haiti, Rwanda, Uganda and Tanzania routes, ordering about 80 days earlier | ≈ $3.2 M saved over the period |
+| 3 | **Set delivery targets for hub truck routes** in Southern Africa and put Orgenics and Aurobindo on improvement plans | Fixes the main sources of late deliveries |
 
 ---
 
-## 🏗️ Architecture
+## ⚙️ How the project works
 
 ```mermaid
 flowchart LR
-    A[USAID SCMS CSV<br/>via Internet Archive] -->|01_download_data.py| R[(data/raw)]
-    R -->|02_build_database.py| S[stg_scms_raw<br/>all TEXT]
-    S -->|02_clean_transform.sql| M[Star schema<br/>dim_country · dim_vendor · dim_product<br/>fact_line_item · fact_shipment]
-    M --> V[v_shipment_enriched]
-    V -->|03_analysis.sql| O[outputs/*.csv<br/>17 business questions]
-    V -->|04_tableau_views.sql| T[tableau/data/shipments.csv]
-    T -->|04_build_tableau_dashboard.py| D[Tableau dashboard .twbx]
+    A["📥 Raw USAID data<br/>(CSV, 10,324 rows)"] --> B["🧹 Clean & model<br/>(SQL star schema)"]
+    B --> C["🔎 Analyse<br/>(17 SQL queries)"]
+    C --> D["📊 Visualise<br/>(Tableau dashboard)"]
 ```
 
-### Data model (star schema)
+| Step | What happens | Files |
+|---|---|---|
+| **1. Collect** | Download the public USAID shipment dataset | `data/raw/`, `scripts/01_download_data.py` |
+| **2. Clean & model** | Fix dates, freight and weight values; organise the data into fact and dimension tables; run 7 quality checks | `sql/01_schema.sql`, `sql/02_clean_transform.sql` |
+| **3. Analyse** | Answer 17 business questions and save each result as a CSV | `sql/03_analysis.sql`, `outputs/` |
+| **4. Visualise** | Prepare a clean table for Tableau and build the dashboard | `sql/04_tableau_views.sql`, `tableau/` |
+
+---
+
+## 🧠 SQL skills demonstrated
+
+- **Database design:** star schema with fact and dimension tables, primary and foreign keys, constraints and indexes
+- **Data cleaning:** parsing two different date formats, separating numbers from text, validating cross-references with a self-join
+- **CTEs:** multi-step queries that are easy to read
+- **Window functions:** `RANK`, `DENSE_RANK`, `ROW_NUMBER`, `NTILE`, `LAG`, `FIRST_VALUE`, running totals
+- **Statistics in SQL:** medians and percentiles without a built-in `MEDIAN()` function
+- **Business analysis:** Pareto (80/20) analysis, pivot tables, what-if savings scenarios
+- **Views:** reusable reporting layer that feeds the dashboard
+
+<details>
+<summary><b>How the messy data was cleaned</b></summary>
+
+| Problem in the raw data | How SQL fixed it |
+|---|---|
+| Dates in two formats (`2-Jun-06` and `9/11/2014`) plus text like `Date Not Captured` | Every date string is parsed once into a lookup table using pattern matching |
+| Freight column mixes numbers with text such as `Freight Included in Commodity Cost` or `See ASN-93` | Real numbers are kept; each text value is turned into a clear status label |
+| 2,445 rows say "see another line" for their freight cost | Checked with a self-join so that freight is counted exactly once per shipment |
+| 360 rows with no transport mode | Labelled `Not recorded` instead of left blank |
+| Country names that maps don't recognise (`Congo, DRC`, `Swaziland`) | Mapped to standard names so they appear on the map |
+
+</details>
+
+<details>
+<summary><b>Database design (star schema)</b></summary>
 
 ```
-                 dim_country (43)          dim_product (184)
-                 country · region ·        item · product group ·
-                 map name                  molecule · brand · form
-                        \                     /
- dim_vendor (73) ── fact_line_item (10,324) ──┘     grain: one order line
-                        │  rolled up by ASN / DN
-                        ▼
-                 fact_shipment (7,030)              grain: one shipment
-                 value · weight · freight · insurance ·
-                 days_late · is_on_time · lead_time_days  (generated columns)
+   dim_country (43)        dim_product (184)
+            \                  /
+ dim_vendor (73) ── fact_line_item (10,324 order lines)
+                          │  grouped by shipment
+                          ▼
+                 fact_shipment (7,030 shipments)
+```
+
+Column-by-column details: [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md)
+
+</details>
+
+---
+
+## 📁 Project structure
+
+```
+├── data/raw/          original USAID dataset
+├── sql/               4 SQL scripts: schema → cleaning → analysis → Tableau view
+├── outputs/           results of all 17 business questions (CSV + summary report)
+├── tableau/           the Tableau dashboard (.twbx) and its data
+├── scripts/           Python scripts that run the whole pipeline end to end
+├── docs/              data dictionary and Tableau guide
+├── images/            dashboard screenshot
+└── lifeline_logistics.db   ready-to-use SQLite database
 ```
 
 ---
 
-## 🧹 The data-cleaning problem (and how the SQL solves it)
+## ▶️ How to run it
 
-The raw file looks tidy but has six traps, all handled in [`sql/02_clean_transform.sql`](sql/02_clean_transform.sql):
+**Option 1: explore the finished work.** Open `lifeline_logistics.db` in [DB Browser for SQLite](https://sqlitebrowser.org/) and run any query from `sql/03_analysis.sql`, or open `tableau/Lifeline_Logistics_Dashboard.twbx` in [Tableau Public](https://public.tableau.com/app/discover).
 
-| Problem in the raw data | SQL solution |
-|---|---|
-| **Two date formats** (`2-Jun-06` and `9/11/2014`) plus text like `Pre-PQ Process`, `Date Not Captured` | A `map_date` lookup: each distinct date string from all five date columns is collected with `UNION` and parsed **once** using `GLOB` pattern tests, `substr`/`instr` and a month-name trick: `instr('JanFeb…Dec', mon)`. |
-| **Freight column mixes numbers and text**: `Freight Included in Commodity Cost`, `Invoiced Separately`, `See ASN-93 (ID#:1281)` | A `CASE` with `GLOB '[0-9]*' AND NOT GLOB '*[^0-9.]*'` keeps true numbers and turns each text value into a `freight_status`. |
-| **2,445 cross-references** ("see line 1281") | Validated with a **self-join** on the parsed `ID#`. Every reference points to a line in the *same* shipment, so rolling up to shipment level counts freight **exactly once**. |
-| Weight column has the same issues | Same pattern → `weight_status` |
-| 360 lines without a shipment mode | `COALESCE(NULLIF(trim(mode), ''), 'Not recorded')` |
-| Country names that maps don't recognise (`Congo, DRC`, `Swaziland`) | A `map_name` column in `dim_country` |
-
-`02_build_database.py` then runs **7 automated data-quality gates**: row counts, parsed dates, unmapped regions, cross-reference integrity, no double counting of value or freight. The build stops if any of them fails.
-
----
-
-## 🧠 SQL techniques demonstrated
-
-| Technique | Where |
-|---|---|
-| Star-schema design, PK/FK, `CHECK` constraints, indexes | `01_schema.sql` |
-| **Generated (computed) columns**: `days_late`, `is_on_time`, `lead_time_days` | `01_schema.sql` |
-| Multi-step **CTEs** | most queries; `q05` has 3 chained CTEs |
-| **Window functions**: `ROW_NUMBER`, `RANK`, `DENSE_RANK`, `NTILE`, `LAG`, `FIRST_VALUE`, running `SUM() OVER` | `q03`, `q04`, `q06`, `q07`, `q08`, `q12`, `q13` |
-| **True median and percentiles** without a `MEDIAN()` function (`ROW_NUMBER` + `COUNT() OVER`) | `q04`, `q11` |
-| **Pareto / ABC analysis** with cumulative share | `q08` |
-| **Pivot** with conditional aggregation | `q14` |
-| Weighted ratios (`SUM(x)/SUM(y)`, not `AVG(x/y)`) | all cost metrics |
-| Self-join for referential QA | `02_clean_transform.sql` |
-| Scenario modelling (what-if savings) | `q05` |
-| `HAVING` volume thresholds so small samples don't distort rankings | `q06`, `q07`, `q10`, `q15` |
-| Reporting **views** that serve as a BI semantic layer | `v_shipment_enriched`, `v_tableau_shipments` |
-
----
-
-## 📊 Tableau dashboard
-
-A formal, one-screen consulting layout: a navy title bar, 5 KPI tiles and 6 charts, edge to edge on one white canvas. Each chart has a one-line **action title** that states its insight, and every title uses the same font and size. The canvas is range-sized, so it fills any screen from 1000 × 620 to 1920 × 1200 without empty margins.
-
-| Tile / chart | Shows |
-|---|---|
-| KPIs | Commodity value · Shipments · On-time % · Freight $/kg · Freight % of value |
-| Map | On-time % by country (diverging orange → blue) |
-| Mode trade-off | Freight $/kg vs on-time % by mode; bubble size = value |
-| Fulfilment channel | Freight $/kg: regional hub vs direct from vendor |
-| Trend | On-time % by year |
-| Economies of scale | Freight $/kg by shipment weight band |
-| Suppliers | On-time % of the top-10 suppliers by spend, coloured against the 90 % target |
-
-All metrics are Tableau calculated fields built on the SQL view, for example `SUM([Freight USD (cost sample)]) / SUM([Weight KG (cost sample)])`. How to open and publish it: [`docs/TABLEAU_GUIDE.md`](docs/TABLEAU_GUIDE.md).
-
----
-
-## ▶️ Reproduce it
+**Option 2: rebuild everything from scratch.**
 
 ```bash
-python3 scripts/01_download_data.py          # fetch the raw CSV (skips if present)
-python3 scripts/02_build_database.py         # build lifeline_logistics.db + run QA gates
-python3 scripts/03_run_analysis.py           # 17 queries -> outputs/, Tableau CSV
-python3 -m pip install --user tableauhyperapi
-python3 scripts/04_build_tableau_dashboard.py  # -> tableau/Lifeline_Logistics_Dashboard.twbx
+python3 scripts/01_download_data.py            # download the data
+python3 scripts/02_build_database.py           # build and check the database
+python3 scripts/03_run_analysis.py             # run the 17 queries
+pip install tableauhyperapi
+python3 scripts/04_build_tableau_dashboard.py  # build the dashboard
 ```
 
-Steps 1–3 use only the Python standard library and SQLite. You can also open `lifeline_logistics.db` in **DB Browser for SQLite** and run any query from `sql/03_analysis.sql` by hand.
+---
 
-## 📁 Repository layout
+## ⚠️ Limitations
 
-```
-├── data/raw/                     original USAID CSV (unmodified)
-├── sql/
-│   ├── 01_schema.sql             staging + star schema DDL
-│   ├── 02_clean_transform.sql    cleaning, dimensions, facts, QA, view
-│   ├── 03_analysis.sql           17 business questions
-│   └── 04_tableau_views.sql      Tableau-ready view
-├── scripts/                      pipeline (download → build → analyse → dashboard)
-├── outputs/                      one CSV per question + ANALYSIS_RESULTS.md
-├── tableau/                      .twbx dashboard + its data extract CSV
-├── docs/                         Tableau guide, data dictionary
-├── images/                       dashboard preview
-└── lifeline_logistics.db         ready-to-query SQLite database
-```
+- "On time" is measured against the scheduled date recorded in the data. 63 % of shipments arrived exactly on that date, so schedules may have been updated afterwards. On-time rates are likely a best case.
+- Freight costs are based on the 87.8 % of shipments that have both a freight bill and a weight.
+- The savings estimate uses past ocean rates and does not account for urgent or cold-chain orders.
 
-## ⚠️ Caveats
+---
 
-- **On-time is measured against the *scheduled* date in the data.** 63 % of shipments arrived exactly on their scheduled day, which suggests schedules were sometimes updated after the fact. Treat on-time % as an upper bound.
-- Cost metrics use the **87.8 % of shipments** (6,174) that have both a freight bill and a weight. Freight that was bundled into the commodity price or invoiced separately can't be costed.
-- The savings scenario uses each country's *historical* ocean rate. It ignores lead time, cold-chain and emergency-order constraints.
-- The data stops in September 2015, when SCMS was replaced by the GHSC-PSM project.
+## 📄 Data source & license
 
-## 📄 License
+**Data:** [USAID Supply Chain Shipment Pricing Data](https://web.archive.org/web/20250129185137/https://data.usaid.gov/api/views/a3rc-nmf6/rows.csv?accessType=DOWNLOAD) (SCMS Delivery History Dataset), a U.S. government public-domain dataset. The original USAID portal went offline in 2025, so the archived copy is used.
 
-Code: MIT (see `LICENSE`). Data: U.S. government work, public domain.
+**Code:** MIT License (see [`LICENSE`](LICENSE)).
