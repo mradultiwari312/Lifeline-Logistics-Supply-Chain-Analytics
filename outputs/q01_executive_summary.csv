@@ -1,0 +1,2 @@
+shipments,line_items,countries,direct_vendors,first_delivery,last_delivery,commodity_value_usd_m,freight_billed_usd_m,weight_recorded_kt,on_time_pct,avg_days_late_when_late,freight_usd_per_kg,freight_pct_of_value
+7030,10324,43,72,2006-05-02,2015-09-14,1627.6,68.8,21.82,88.6,19.9,3.24,4.5

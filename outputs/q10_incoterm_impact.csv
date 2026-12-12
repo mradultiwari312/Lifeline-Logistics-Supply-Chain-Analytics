@@ -1,0 +1,6 @@
+inco_term,shipments,shipments_with_cost,freight_usd_per_kg,freight_pct_of_value,on_time_pct,pct_freight_bundled
+EXW,2320,2163,5.88,8.0,94.4,0.6
+DDP,616,296,1.45,2.8,82.5,50.8
+FCA,380,352,2.79,6.9,98.9,0.8
+CIP,252,163,5.3,4.1,99.6,35.3
+DDU,12,2,8.91,3.7,100.0,75.0

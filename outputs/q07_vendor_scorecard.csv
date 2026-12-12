@@ -1,0 +1,23 @@
+reliability_rank,vendor_name,shipments,value_usd_m,on_time_pct,late_shipments,avg_days_late_when_late,avg_po_to_delivery_days,vendor_tier
+1,BRISTOL-MYERS SQUIBB,55,2.0,100.0,0,,97.0,Q1 - Strategic
+1,Hoffmann-La Roche ltd Basel,22,1.7,100.0,0,,112.0,Q1 - Strategic
+1,MICRO LABS LIMITED,25,1.5,100.0,0,,137.0,Q1 - Strategic
+1,PHARMACY DIRECT,58,0.9,100.0,0,,72.0,Q1 - Strategic
+2,"Trinity Biotech, Plc",285,20.8,99.6,1,43.0,102.0,Q1 - Strategic
+3,MYLAN LABORATORIES LTD (FORMERLY MATRIX LABORATORIES),250,72.2,99.2,2,3.0,129.0,Q1 - Strategic
+4,"CHEMBIO DIAGNOSTIC SYSTEMS, INC.",109,8.5,99.1,1,24.0,100.0,Q2 - Reliable
+5,HETERO LABS LIMITED,199,42.9,99.0,2,4.5,126.0,Q2 - Reliable
+6,ABBVIE LOGISTICS (FORMERLY ABBOTT LOGISTICS BV),335,29.4,98.8,4,27.8,126.0,Q2 - Reliable
+7,MERCK SHARP & DOHME IDEA GMBH (FORMALLY MERCK SHARP & DOHME B.V.),61,8.8,98.4,1,29.0,139.0,Q2 - Reliable
+8,Orasure Technologies Inc.,56,1.6,98.2,1,28.0,100.0,Q2 - Reliable
+9,"SHANGHAI KEHUA BIOENGINEERING CO.,LTD.  (KHB)",70,7.3,97.1,2,49.0,95.0,Q3 - Monitor
+9,ASPEN PHARMACARE,35,3.2,97.1,1,36.0,86.0,Q2 - Reliable
+10,S. BUYS WHOLESALER,194,9.9,95.9,8,29.5,40.0,Q3 - Monitor
+11,"Standard Diagnostics, Inc.",95,8.9,95.8,4,10.8,102.0,Q3 - Monitor
+12,STRIDES ARCOLAB LIMITED,85,22.5,95.3,4,23.5,119.0,Q3 - Monitor
+13,Abbott GmbH & Co. KG,21,2.3,95.2,1,48.0,58.0,Q3 - Monitor
+14,EMCURE PHARMACEUTICALS LTD,40,5.8,95.0,2,28.5,200.0,Q4 - Improvement plan
+15,CIPLA LIMITED,169,39.7,86.4,23,40.9,146.0,Q4 - Improvement plan
+16,"Orgenics, Ltd",667,147.7,86.4,91,13.2,102.0,Q4 - Improvement plan
+17,BIO-RAD LABORATORIES (FRANCE),28,1.5,85.7,4,15.0,94.0,Q4 - Improvement plan
+18,Aurobindo Pharma Limited,541,91.4,83.5,89,35.7,132.0,Q4 - Improvement plan

@@ -1,0 +1,6 @@
+shipment_mode,shipments,share_of_shipments_pct,weighted_usd_per_kg,median_usd_per_kg,freight_pct_of_value,on_time_pct,avg_days_late_when_late
+Air,4541,64.6,5.26,10.02,7.3,91.5,19.2
+Not recorded,226,3.2,3.61,4.65,3.5,98.7,36.7
+Air Charter,494,7.0,2.73,4.32,3.9,89.5,15.1
+Ocean,327,4.7,1.85,1.68,3.1,81.7,40.4
+Truck,1442,20.5,1.59,2.5,2.2,79.4,17.4

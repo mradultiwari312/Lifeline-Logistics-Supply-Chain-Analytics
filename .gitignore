@@ -1,0 +1,10 @@
+# build artefacts
+tableau/build/
+.hyper_logs/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Tableau lock / recovery files while a workbook is open
+.~*
+*.twbr

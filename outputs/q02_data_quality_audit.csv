@@ -1,0 +1,8 @@
+field,status,line_items,pct_of_lines
+Freight cost,Recorded,6198,60.0
+Freight cost,Recorded on another line of shipment,2445,23.7
+Freight cost,Included in commodity cost,1442,14.0
+Freight cost,Invoiced separately,239,2.3
+Weight,Recorded,6372,61.7
+Weight,Recorded on another line of shipment,2445,23.7
+Weight,Captured separately,1507,14.6

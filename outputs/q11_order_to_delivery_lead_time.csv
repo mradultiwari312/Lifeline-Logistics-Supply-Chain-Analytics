@@ -1,0 +1,6 @@
+shipment_mode,shipments,p25_days,median_days,p75_days,p90_days,mean_days
+Not recorded,10,4,21,36,112,32.0
+Truck,200,0,22,61,129,50.0
+Air Charter,17,58,64,113,113,79.0
+Air,2899,62,95,140,194,111.0
+Ocean,322,133,174,224,271,181.0

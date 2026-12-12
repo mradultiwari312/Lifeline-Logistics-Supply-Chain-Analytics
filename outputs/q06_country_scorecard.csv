@@ -1,0 +1,24 @@
+value_rank,country_name,region,shipments,value_usd_m,share_of_value_pct,freight_usd_per_kg,on_time_pct,worst_on_time_rank,avg_days_late_when_late
+1,Nigeria,West Africa,927,350.3,21.7,3.68,87.9,10,16.0
+2,Zambia,Southern Africa,540,247.0,15.3,1.81,84.8,6,16.0
+3,Mozambique,Southern Africa,404,182.0,11.3,1.4,82.2,4,19.4
+4,Tanzania,East Africa,434,129.5,8.0,3.52,88.5,12,17.7
+5,Côte d'Ivoire,West Africa,760,120.9,7.5,2.97,89.2,13,13.9
+6,South Africa,Southern Africa,581,108.7,6.7,1.44,81.6,3,41.5
+7,Zimbabwe,Southern Africa,336,104.4,6.5,2.59,86.3,7,15.7
+8,Uganda,East Africa,584,96.2,6.0,4.36,88.2,11,12.1
+9,Rwanda,East Africa,377,71.1,4.4,6.61,92.0,15,18.2
+10,Vietnam,Asia,480,57.0,3.5,4.3,98.8,21,20.7
+11,Haiti,Latin America & Caribbean,448,43.5,2.7,6.73,93.3,16,12.3
+12,Kenya,East Africa,103,33.9,2.1,8.38,86.4,8,11.9
+13,Ethiopia,East Africa,181,19.1,1.2,5.86,93.9,18,13.4
+14,Cameroon,Central Africa,63,14.6,0.9,8.31,93.7,17,12.0
+15,Ghana,West Africa,45,6.5,0.4,4.63,84.4,5,27.4
+16,Namibia,Southern Africa,84,5.9,0.4,6.28,98.8,22,13.0
+17,"Congo, DRC",Central Africa,113,5.8,0.4,11.35,78.8,2,46.9
+18,Guyana,Latin America & Caribbean,165,4.3,0.3,6.6,91.5,14,11.4
+19,Burundi,East Africa,61,3.4,0.2,10.87,70.5,1,12.1
+20,Dominican Republic,Latin America & Caribbean,35,3.1,0.2,10.64,94.3,19,20.5
+21,South Sudan,East Africa,72,2.1,0.1,14.07,87.5,9,15.0
+22,Botswana,Southern Africa,68,1.6,0.1,5.43,97.1,20,15.0
+23,Sudan,North Africa & Middle East,44,0.3,0.0,23.67,100.0,23,

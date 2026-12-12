@@ -1,0 +1,11 @@
+country_name,shipment_mode,vendor_name,shipments,late_shipments,on_time_pct,avg_days_late_when_late,share_of_all_late_pct
+Mozambique,Truck,SCMS from RDC,201,64,68.2,20.0,8.6
+Zambia,Truck,SCMS from RDC,272,64,76.5,18.3,8.6
+Nigeria,Air,"Orgenics, Ltd",135,52,61.5,16.2,7.0
+Nigeria,Air Charter,SCMS from RDC,466,51,89.1,15.3,6.9
+South Africa,Ocean,Aurobindo Pharma Limited,140,44,68.6,39.9,5.9
+Côte d'Ivoire,Air,SCMS from RDC,272,41,84.9,16.3,5.5
+Zimbabwe,Truck,SCMS from RDC,197,40,79.7,16.2,5.4
+Côte d'Ivoire,Truck,SCMS from RDC,166,37,77.7,11.1,5.0
+Tanzania,Truck,SCMS from RDC,144,36,75.0,20.3,4.8
+Uganda,Air,SCMS from RDC,230,32,86.1,10.9,4.3

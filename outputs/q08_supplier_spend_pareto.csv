@@ -1,0 +1,16 @@
+vendor_rank,vendor_name,value_usd_m,cumulative_share_pct,pareto_class
+1,"Orgenics, Ltd",147.7,27.2,A - top 80% of spend
+2,Aurobindo Pharma Limited,91.4,44.1,A - top 80% of spend
+3,MYLAN LABORATORIES LTD (FORMERLY MATRIX LABORATORIES),72.2,57.4,A - top 80% of spend
+4,HETERO LABS LIMITED,42.9,65.3,A - top 80% of spend
+5,CIPLA LIMITED,39.7,72.6,A - top 80% of spend
+6,ABBVIE LOGISTICS (FORMERLY ABBOTT LOGISTICS BV),29.4,78.1,A - top 80% of spend
+7,STRIDES ARCOLAB LIMITED,22.5,82.2,A - top 80% of spend
+8,"Trinity Biotech, Plc",20.8,86.0,B/C - long tail
+9,S. BUYS WHOLESALER,9.9,87.9,B/C - long tail
+10,"Standard Diagnostics, Inc.",8.9,89.5,B/C - long tail
+11,MERCK SHARP & DOHME IDEA GMBH (FORMALLY MERCK SHARP & DOHME B.V.),8.8,91.1,B/C - long tail
+12,"CHEMBIO DIAGNOSTIC SYSTEMS, INC.",8.5,92.7,B/C - long tail
+13,"SHANGHAI KEHUA BIOENGINEERING CO.,LTD.  (KHB)",7.3,94.0,B/C - long tail
+14,EMCURE PHARMACEUTICALS LTD,5.8,95.1,B/C - long tail
+15,ASPEN PHARMACARE,3.2,95.7,B/C - long tail

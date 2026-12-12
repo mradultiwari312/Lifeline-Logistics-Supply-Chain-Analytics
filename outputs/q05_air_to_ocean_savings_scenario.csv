@@ -1,0 +1,10 @@
+country_name,air_tonnes,air_usd_per_kg,ocean_usd_per_kg,air_premium_x,saving_if_100pct_shifted_usd_m,saving_if_25pct_shifted_usd_m,total_saving_25pct_usd_m
+Haiti,410.3,8.98,1.66,5.4,3.0,0.75,3.16
+Rwanda,512.5,9.21,4.02,2.3,2.66,0.67,3.16
+Uganda,678.6,5.24,1.6,3.3,2.47,0.62,3.16
+Tanzania,667.2,5.52,2.13,2.6,2.27,0.57,3.16
+Zimbabwe,194.4,7.89,3.2,2.5,0.91,0.23,3.16
+Ethiopia,287.7,6.41,3.37,1.9,0.87,0.22,3.16
+Ghana,94.3,5.44,2.22,2.5,0.3,0.08,3.16
+Swaziland,37.2,4.55,1.35,3.4,0.12,0.03,3.16
+Malawi,0.7,29.43,1.42,20.7,0.02,0.0,3.16

@@ -1,0 +1,3 @@
+# Steps 01-03 use only the Python standard library (csv, sqlite3, urllib).
+# Step 04 (building the Tableau .twbx) needs Tableau's Hyper API to write the data extract:
+tableauhyperapi
